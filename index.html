@@ -1,0 +1,1030 @@
+<html lang="az" class="scroll-smooth">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BilikNova — Biliklərinizi onlayn kursa çevirin</title>
+<meta name="description" content="BilikNova ilə kurslarınızı yaradın, satın və böyüdün. Azərbaycan dilində istifadəsi asan platforma." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'media',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+      boxShadow: {
+        'soft': '0 10px 30px -10px rgba(0,0,0,.15)',
+        'glow': '0 0 0 1px rgba(255,255,255,.08), 0 20px 60px -20px rgba(124,58,237,.5)'
+      }
+    }
+  }
+}
+</script>
+<style>
+:root{
+  --bg: #0b0d12;
+  --card: rgba(255,255,255,.06);
+  --border: rgba(255,255,255,.12);
+}
+*{font-synthesis: none;}
+html{scroll-behavior:smooth}
+body{background:#f7f8fb}
+.dark body{background: var(--bg)}
+/* Glass */
+.glass{background:rgba(255,255,255,.7); backdrop-filter:saturate(120%) blur(12px); -webkit-backdrop-filter:saturate(120%) blur(12px);}
+.dark .glass{background:rgba(19,22,30,.55)}
+/* Gradient mesh */
+.mesh{background:
+ radial-gradient(60% 40% at 20% 15%, rgba(124,58,237,.25) 0%, transparent 60%),
+ radial-gradient(50% 40% at 85% 20%, rgba(34,211,238,.22) 0%, transparent 60%),
+ radial-gradient(60% 50% at 30% 85%, rgba(236,72,153,.18) 0%, transparent 60%),
+ radial-gradient(40% 40% at 80% 80%, rgba(250,204,21,.18) 0%, transparent 60%);
+}
+.grid-overlay{background-image:linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px); background-size:24px 24px;}
+.dark .grid-overlay{background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px)}
+/* Animations */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+.animate-float{animation:float 6s ease-in-out infinite}
+.animate-marquee{animation:marquee 30s linear infinite}
+.shimmer{background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 100%); background-size:200% 100%; animation:shimmer 2.5s infinite}
+/* Scrollbar thin */
+*::-webkit-scrollbar{height:8px; width:8px}
+*::-webkit-scrollbar-thumb{background:rgba(0,0,0,.2); border-radius:8px}
+.dark *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2)}
+/* Focus */
+:focus-visible{outline:2px solid #7c3aed; outline-offset:3px; border-radius:10px}
+/* Hide number arrows */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0 }
+input[type=number]{ -moz-appearance:textfield }
+</style>
+</head>
+<body class="font-sans text-zinc-800 dark:text-zinc-100 antialiased selection:bg-fuchsia-200 selection:text-zinc-900">
+<!-- Skip link -->
+<a href="#əsas" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 bg-white dark:bg-zinc-900 px-4 py-2 rounded-lg shadow-soft z-[100]">Əsas məzmuna keç</a>
+
+<!-- Top bar -->
+<div class="relative z-40 border-b border-zinc-200/70 dark:border-white/10 bg-white/80 dark:bg-black/20 backdrop-blur">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between text-sm">
+    <p class="flex items-center gap-2">
+      <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      Yeni: Süni intellektlə dərs planı generatoru
+      <a href="#xüsusiyyətlər" class="underline underline-offset-4 decoration-zinc-300 hover:decoration-zinc-700 dark:decoration-zinc-600 dark:hover:decoration-zinc-200">Öyrənin</a>
+    </p>
+    <div class="hidden sm:flex items-center gap-5">
+      <a href="#pricing" class="hover:opacity-80">Qiymətlər</a>
+      <a href="#resurslar" class="hover:opacity-80">Resurslar</a>
+      <a href="#daxilol" class="hover:opacity-80">Daxil ol</a>
+      <button class="rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-3 py-1 font-medium hover:opacity-90 transition">Pulsuz başlayın</button>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header class="sticky top-0 z-50">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mt-3 glass rounded-2xl border border-zinc-200/70 dark:border-white/10 shadow-soft">
+      <div class="flex items-center justify-between h-16 px-4 sm:px-6">
+        <a href="#" class="flex items-center gap-3" aria-label="BilikNova ana səhifə">
+          <span class="h-9 w-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-500 grid place-items-center shadow-glow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-white">
+              <path d="M4 7.5C4 6.672 4.672 6 5.5 6h13c.828 0 1.5.672 1.5 1.5v9c0 .828-.672 1.5-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-9Z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 10h5M7 13h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="text-xl font-extrabold tracking-tight">BilikNova</span>
+          <span class="ml-2 hidden sm:inline text-xs font-semibold px-2 py-1 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">AZ</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8">
+          <div class="relative group">
+            <button class="inline-flex items-center gap-1 font-medium hover:opacity-80">Məhsul <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.25a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08z"/></svg></button>
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition absolute left-1/2 -translate-x-1/2 mt-4 w-[720px] rounded-2xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft p-6 grid grid-cols-3 gap-6">
+              <a class="rounded-xl p-4 hover:bg-zinc-50 dark:hover:bg-white/5 transition" href="#kursqurma">
+                <p class="font-semibold">Kurs qurucusu</p>
+                <p class="text-sm text-zinc-500 mt-1">Sürükle-burax redaktor, modullar, testlər.</p>
+              </a>
+              <a class="rounded-xl p-4 hover:bg-zinc-50 dark:hover:bg-white/5 transition" href="#satış">
+                <p class="font-semibold">Satış və ödənişlər</p>
+                <p class="text-sm text-zinc-500 mt-1">Abunə, birdəfəlik ödəniş, kuponlar.</p>
+              </a>
+              <a class="rounded-xl p-4 hover:bg-zinc-50 dark:hover:bg-white/5 transition" href="#icma">
+                <p class="font-semibold">İcma və canlı dərslər</p>
+                <p class="text-sm text-zinc-500 mt-1">Qruplar, forum, Zoom inteqrasiyası.</p>
+              </a>
+              <a class="rounded-xl p-4 hover:bg-zinc-50 dark:hover:bg-white/5 transition" href="#analitika">
+                <p class="font-semibold">Analitika</p>
+                <p class="text-sm text-zinc-500 mt-1">İrəliləyiş, gəlir, tələbə davranışı.</p>
+              </a>
+              <a class="rounded-xl p-4 hover:bg-zinc-50 dark:hover:bg-white/5 transition" href="#mobil">
+                <p class="font-semibold">Mobil tətbiq</p>
+                <p class="text-sm text-zinc-500 mt-1">iOS və Android üçün brend tətbiq.</p>
+              </a>
+              <a class="rounded-xl p-4 hover:bg-zinc-50 dark:hover:bg-white/5 transition" href="#inteqrasiya">
+                <p class="font-semibold">İnteqrasiyalar</p>
+                <p class="text-sm text-zinc-500 mt-1">Zapier, Slack, Mailchimp və daha çox.</p>
+              </a>
+            </div>
+          </div>
+          <a href="#xüsusiyyətlər" class="font-medium hover:opacity-80">Xüsusiyyətlər</a>
+          <a href="#nümunələr" class="font-medium hover:opacity-80">Nümunələr</a>
+          <a href="#qiymətlər" class="font-medium hover:opacity-80">Qiymətlər</a>
+          <a href="#bloq" class="font-medium hover:opacity-80">Bloq</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="#demo" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 px-3 py-2 font-medium hover:bg-zinc-50 dark:hover:bg-white/5 transition">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Demo
+          </a>
+          <a href="#başla" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 text-white px-4 py-2 font-semibold hover:bg-violet-700 active:bg-violet-800 transition shadow-soft">
+            Pulsuz başlayın
+          </a>
+          <button id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center rounded-xl border border-zinc-300 dark:border-white/15 h-10 w-10" aria-label="Menyu" aria-expanded="false">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="lg:hidden px-4 pb-4 hidden">
+        <div class="grid gap-2">
+          <a class="rounded-xl px-3 py-2 hover:bg-zinc-50 dark:hover:bg-white/5" href="#xüsusiyyətlər">Xüsusiyyətlər</a>
+          <a class="rounded-xl px-3 py-2 hover:bg-zinc-50 dark:hover:bg-white/5" href="#nümunələr">Nümunələr</a>
+          <a class="rounded-xl px-3 py-2 hover:bg-zinc-50 dark:hover:bg-white/5" href="#qiymətlər">Qiymətlər</a>
+          <a class="rounded-xl px-3 py-2 hover:bg-zinc-50 dark:hover:bg-white/5" href="#bloq">Bloq</a>
+          <a class="rounded-xl px-3 py-2 border border-zinc-200 dark:border-white/10" href="#demo">Demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="əsas">
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 mesh"></div>
+    <div class="absolute inset-0 grid-overlay opacity-[.35] mix-blend-soft-light"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+      <div class="pt-16 sm:pt-24 pb-10 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/70 dark:bg-white/10 border border-zinc-200 dark:border-white/10 px-3 py-1 text-sm">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            2,500+ müəllim artıq qazanır
+          </div>
+          <h1 class="mt-5 text-[2.6rem] sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            Biliklərinizi <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-600">onlayn kursa</span> çevirin və böyüdün
+          </h1>
+          <p class="mt-5 text-lg text-zinc-600 dark:text-zinc-300 max-w-xl">Kurs yaradın, satışı idarə edin, tələbələrlə əlaqə qurun. BilikNova ilə texniki maneələr aradan qalxır — diqqətiniz məzmunda qalır.</p>
+
+          <form id="heroForm" class="mt-7 flex flex-col sm:flex-row gap-3 max-w-xl" novalidate>
+            <label class="sr-only" for="email">E-poçt</label>
+            <div class="flex-1 relative">
+              <input id="email" type="email" required placeholder="E-poçt ünvanınız" class="w-full rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-zinc-900 px-4 py-3 outline-none focus:ring-4 ring-violet-500/20" />
+              <p id="emailError" class="hidden text-sm text-red-600 mt-1">Zəhmət olmasa düzgün e-poçt daxil edin.</p>
+            </div>
+            <button class="rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-5 py-3 font-semibold hover:opacity-90 active:opacity-100 transition shadow-soft">Pulsuz hesab açın</button>
+          </form>
+          <div class="mt-3 flex items-center gap-3 text-sm text-zinc-500">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Kredit kartı tələb olunmur • 14 gün Pro sınaq
+          </div>
+
+          <div class="mt-8 flex items-center gap-6">
+            <div class="flex -space-x-3">
+              <img class="h-10 w-10 rounded-full ring-2 ring-white dark:ring-zinc-900 object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format" alt="" />
+              <img class="h-10 w-10 rounded-full ring-2 ring-white dark:ring-zinc-900 object-cover" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format" alt="" />
+              <img class="h-10 w-10 rounded-full ring-2 ring-white dark:ring-zinc-900 object-cover" src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?q=80&w=200&auto=format" alt="" />
+              <span class="h-10 w-10 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 grid place-items-center text-xs font-bold ring-2 ring-white dark:ring-zinc-900">+2k</span>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300">Müəllimlər şərh edir: <span class="font-semibold">“İlk həftə 1,200 AZN qazanc”</span></p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -inset-6 bg-gradient-to-tr from-violet-500/20 to-fuchsia-500/20 blur-2xl rounded-[2rem]"></div>
+          <div class="relative glass rounded-[2rem] border border-zinc-200/60 dark:border-white/10 p-3 sm:p-4 shadow-soft">
+            <div class="rounded-[1.5rem] overflow-hidden bg-zinc-950">
+              <div class="flex items-center gap-1 px-4 py-3 bg-zinc-900">
+                <span class="h-3 w-3 rounded-full bg-red-500"></span>
+                <span class="h-3 w-3 rounded-full bg-yellow-500"></span>
+                <span class="h-3 w-3 rounded-full bg-green-500"></span>
+                <p class="ml-3 text-xs text-zinc-400">kurs.biliknova.az • canlı</p>
+              </div>
+              <div class="grid lg:grid-cols-3">
+                <div class="lg:col-span-2 p-4">
+                  <div class="aspect-video rounded-xl bg-zinc-900 overflow-hidden relative">
+                    <img class="absolute inset-0 w-full h-full object-cover opacity-80" src="https://images.unsplash.com/photo-1513258496099-48168024aee4?q=80&w=1200&auto=format" alt="" />
+                    <button id="openVideo" class="absolute inset-0 grid place-items-center">
+                      <span class="backdrop-blur bg-white/10 rounded-full p-5 border border-white/20 hover:scale-105 transition">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5z" fill="white"/></svg>
+                      </span>
+                    </button>
+                    <div class="absolute bottom-3 left-3 right-3 flex items-center gap-2">
+                      <span class="text-xs bg-black/60 text-white px-2 py-1 rounded">12 dəq</span>
+                      <div class="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden"><div class="h-full w-1/3 bg-white"></div></div>
+                      <span class="text-xs bg-black/60 text-white px-2 py-1 rounded">HD</span>
+                    </div>
+                  </div>
+                  <div class="mt-4 grid sm:grid-cols-3 gap-3">
+                    <div class="rounded-xl bg-zinc-900 p-4 border border-white/10">
+                      <p class="text-zinc-400 text-xs">Bu həftə gəlir</p>
+                      <p class="text-2xl font-bold mt-1">1,842 AZN</p>
+                      <div class="mt-3 h-8 w-full bg-white/10 rounded overflow-hidden relative">
+                        <svg viewBox="0 0 100 28" class="absolute inset-0 w-full h-full">
+                          <polyline fill="none" stroke="white" stroke-width="1.5" points="0,20 10,18 20,22 30,14 40,16 50,10 60,12 70,8 80,10 90,6 100,9" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-zinc-900 p-4 border border-white/10">
+                      <p class="text-zinc-400 text-xs">Aktiv tələbələr</p>
+                      <p class="text-2xl font-bold mt-1">1,204</p>
+                      <div class="mt-2 flex items-center gap-2 text-emerald-400 text-xs font-semibold"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17 9 11l4 4 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>+12% bu həftə</div>
+                    </div>
+                    <div class="rounded-xl bg-zinc-900 p-4 border border-white/10">
+                      <p class="text-zinc-400 text-xs">Tamamlanma</p>
+                      <p class="text-2xl font-bold mt-1">78%</p>
+                      <div class="mt-2 h-2 bg-white/10 rounded-full"><div class="h-2 w-[78%] bg-emerald-400 rounded-full"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="border-t lg:border-t-0 lg:border-l border-white/10 p-4">
+                  <p class="text-sm font-semibold text-zinc-200">Bu günün tapşırıqları</p>
+                  <ul class="mt-3 space-y-3">
+                    <li class="flex items-start gap-3">
+                      <input type="checkbox" class="mt-1 size-4 rounded border-zinc-600 bg-zinc-800" checked />
+                      <div>
+                        <p class="text-sm">2-ci modul: video yüklə</p>
+                        <p class="text-xs text-zinc-400">MP4, 1080p</p>
+                      </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <input type="checkbox" class="mt-1 size-4 rounded border-zinc-600 bg-zinc-800" />
+                      <div>
+                        <p class="text-sm">Endirim kuponu yarat</p>
+                        <p class="text-xs text-zinc-400">YENI20 — 20%</p>
+                      </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                      <input type="checkbox" class="mt-1 size-4 rounded border-zinc-600 bg-zinc-800" />
+                      <div>
+                        <p class="text-sm">Canlı dərs planla</p>
+                        <p class="text-xs text-zinc-400">Cümə, 19:00</p>
+                      </div>
+                    </li>
+                  </ul>
+                  <button class="mt-4 w-full rounded-xl bg-violet-600 text-white py-2 font-semibold hover:bg-violet-700">Tapşırıq əlavə et</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -right-4 -bottom-6 hidden sm:block animate-float">
+            <div class="glass rounded-2xl px-4 py-3 border border-zinc-200 dark:border-white/10 shadow-soft">
+              <p class="text-xs text-zinc-500">Yeni satış</p>
+              <p class="font-semibold">Fidan M. • 89 AZN</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Logos -->
+      <div class="py-8">
+        <p class="text-center text-sm text-zinc-500 mb-5">Minlərlə yaradıcı BilikNova-ya etibar edir</p>
+        <div class="relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/70 dark:bg-white/5">
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white dark:from-zinc-950 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white dark:from-zinc-950 to-transparent"></div>
+          <div class="flex gap-16 items-center px-8 py-6 animate-marquee [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+            <!-- repeat logos -->
+            <img class="h-6 opacity-70" src="https://dummyimage.com/120x24/fff/000&text=Creator+Co" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/110x24/fff/000&text=EduLab" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/140x24/fff/000&text=SkillHouse" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/100x24/fff/000&text=Learnly" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/130x24/fff/000&text=The+Academy" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/110x24/fff/000&text=CoursePro" alt="logo" />
+            <!-- duplicate for seamless -->
+            <img class="h-6 opacity-70" src="https://dummyimage.com/120x24/fff/000&text=Creator+Co" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/110x24/fff/000&text=EduLab" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/140x24/fff/000&text=SkillHouse" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/100x24/fff/000&text=Learnly" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/130x24/fff/000&text=The+Academy" alt="logo" />
+            <img class="h-6 opacity-70" src="https://dummyimage.com/110x24/fff/000&text=CoursePro" alt="logo" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="xüsusiyyətlər" class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Kursunuzu yaratmaq üçün hər şey</h2>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-300">Video dərslərdən icma və ödənişlərə qədər, hamısı tək platformada.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- card -->
+        <div class="group rounded-[1.8rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft hover:-translate-y-1 hover:shadow-glow transition">
+          <div class="h-11 w-11 rounded-xl bg-violet-600/10 text-violet-600 grid place-items-center"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round"/></svg></div>
+          <h3 class="mt-4 font-bold text-lg">Sürükle-burax qurucu</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Dərsləri saniyələr içində əlavə edin, modulları sıralayın, məzmunu ön baxış edin.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Video, PDF, testlər</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Avtomatik transkript</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Qaralama və planlaşdırma</li>
+          </ul>
+        </div>
+
+        <div class="group rounded-[1.8rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft hover:-translate-y-1 hover:shadow-glow transition">
+          <div class="h-11 w-11 rounded-xl bg-fuchsia-600/10 text-fuchsia-600 grid place-items-center"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M5 7l7-5 7 5M5 17l7 5 7-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 class="mt-4 font-bold text-lg">Satış və ödənişlər</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Birdəfəlik, taksit, abunə — yerli və beynəlxalq ödənişlər.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Kupon və endirimlər</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Vergi və faktura</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Apple/Google Pay</li>
+          </ul>
+        </div>
+
+        <div class="group rounded-[1.8rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft hover:-translate-y-1 hover:shadow-glow transition">
+          <div class="h-11 w-11 rounded-xl bg-cyan-600/10 text-cyan-600 grid place-items-center"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0Z" /><path d="M7 10l3 3 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 class="mt-4 font-bold text-lg">İcma və canlı dərslər</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Tələbələr sual verir, siz cavablayırsınız. Zoom inteqrasiyası ilə canlı yayım.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Moderasiya alətləri</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Səsvermə və anket</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Qeydiyyat və təkrar izləmə</li>
+          </ul>
+        </div>
+
+        <div class="group rounded-[1.8rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft hover:-translate-y-1 hover:shadow-glow transition">
+          <div class="h-11 w-11 rounded-xl bg-amber-600/10 text-amber-600 grid place-items-center"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18" stroke-linecap="round"/></svg></div>
+          <h3 class="mt-4 font-bold text-lg">Brend sayt</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Kod yazmadan satış səhifəsi, bloq və ödəniş səhifəsi.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>SEO üçün optimallaşdırma</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Xüsusi domen</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Şablon kitabxanası</li>
+          </ul>
+        </div>
+
+        <div class="group rounded-[1.8rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft hover:-translate-y-1 hover:shadow-glow transition">
+          <div class="h-11 w-11 rounded-xl bg-emerald-600/10 text-emerald-600 grid place-items-center"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12c0-3.866 3.134-7 7-7s7 3.134 7 7-3.134 7-7 7" /><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 class="mt-4 font-bold text-lg">Sertifikat və qiymətləndirmə</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Avtomatik sertifikat, test, tapşırıq və rubrika.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Xüsusi sertifikat dizaynı</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Cəhd limiti və vaxt</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Əl ilə qiymətləndirmə</li>
+          </ul>
+        </div>
+
+        <div class="group rounded-[1.8rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft hover:-translate-y-1 hover:shadow-glow transition">
+          <div class="h-11 w-11 rounded-xl bg-indigo-600/10 text-indigo-600 grid place-items-center"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round"/></svg></div>
+          <h3 class="mt-4 font-bold text-lg">Analitika</h3>
+          <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Nəyin işlədiyini görün, nəyi yaxşılaşdırmaq lazım olduğunu bilin.</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Cohort və funnel</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>gəlir proqnozu</li>
+            <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-500"></span>CSV ixrac</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="nümunələr" class="py-20 bg-zinc-50 dark:bg-zinc-950/50 border-y border-zinc-200 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-6 flex-wrap">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Populyar kurs nümunələri</h2>
+          <p class="mt-2 text-zinc-600 dark:text-zinc-300">İlham alın, öz kursunuzu bu gün başladın.</p>
+        </div>
+        <div class="flex items-center gap-2 p-1 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10">
+          <button data-filter="*" class="filter-btn px-3 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-sm font-semibold">Hamısı</button>
+          <button data-filter="dizayn" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-zinc-50 dark:hover:bg-white/5">Dizayn</button>
+          <button data-filter="kod" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-zinc-50 dark:hover:bg-white/5">Kodlama</button>
+          <button data-filter="biznes" class="filter-btn px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-zinc-50 dark:hover:bg-white/5">Biznes</button>
+        </div>
+      </div>
+
+      <div id="courseGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card -->
+        <article class="course rounded-[1.6rem] overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft hover:-translate-y-1 hover:shadow-glow transition" data-cat="kod">
+          <div class="relative">
+            <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?q=80&w=1200&auto=format" alt="React kurs" />
+            <span class="absolute top-3 left-3 text-xs font-semibold bg-black/70 text-white px-2 py-1 rounded-lg">Kodlama</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">React ilə müasir veb</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Sıfırdan komponentlər, hook-lar və performans.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format" alt="" />
+                <span class="text-sm">Aysel Q.</span>
+              </div>
+              <span class="font-bold">89 AZN</span>
+            </div>
+          </div>
+        </article>
+        <article class="course rounded-[1.6rem] overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft hover:-translate-y-1 hover:shadow-glow transition" data-cat="dizayn">
+          <div class="relative">
+            <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format" alt="UI dizayn" />
+            <span class="absolute top-3 left-3 text-xs font-semibold bg-black/70 text-white px-2 py-1 rounded-lg">Dizayn</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Figma ilə UI/UX</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Wireframe-dən prototipə qədər tam proses.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format" alt="" />
+                <span class="text-sm">Rəşad H.</span>
+              </div>
+              <span class="font-bold">79 AZN</span>
+            </div>
+          </div>
+        </article>
+        <article class="course rounded-[1.6rem] overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft hover:-translate-y-1 hover:shadow-glow transition" data-cat="biznes">
+          <div class="relative">
+            <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1200&auto=format" alt="Marketinq" />
+            <span class="absolute top-3 left-3 text-xs font-semibold bg-black/70 text-white px-2 py-1 rounded-lg">Biznes</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Rəqəmsal marketinq 101</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">SEO, reklamlər, kontent strategiyası.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?q=80&w=200&auto=format" alt="" />
+                <span class="text-sm">Nigar S.</span>
+              </div>
+              <span class="font-bold">69 AZN</span>
+            </div>
+          </div>
+        </article>
+        <article class="course rounded-[1.6rem] overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft hover:-translate-y-1 hover:shadow-glow transition" data-cat="kod">
+          <div class="relative">
+            <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1518773553398-650c184e0bb3?q=80&w=1200&auto=format" alt="Python" />
+            <span class="absolute top-3 left-3 text-xs font-semibold bg-black/70 text-white px-2 py-1 rounded-lg">Kodlama</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Python ilə avtomatlaşdırma</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Skriptlər, botlar, verilənlərin təhlili.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200&auto=format" alt="" />
+                <span class="text-sm">Elvin A.</span>
+              </div>
+              <span class="font-bold">59 AZN</span>
+            </div>
+          </div>
+        </article>
+        <article class="course rounded-[1.6rem] overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft hover:-translate-y-1 hover:shadow-glow transition" data-cat="dizayn">
+          <div class="relative">
+            <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1526312426976-593c1b99975f?q=80&w=1200&auto=format" alt="Brending" />
+            <span class="absolute top-3 left-3 text-xs font-semibold bg-black/70 text-white px-2 py-1 rounded-lg">Dizayn</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Brend kimliyi</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Loqo, rəng, tipografiya sistemini qurun.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format" alt="" />
+                <span class="text-sm">Leyla R.</span>
+              </div>
+              <span class="font-bold">49 AZN</span>
+            </div>
+          </div>
+        </article>
+        <article class="course rounded-[1.6rem] overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 shadow-soft hover:-translate-y-1 hover:shadow-glow transition" data-cat="biznes">
+          <div class="relative">
+            <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1556761175-5973b997e0ae?q=80&w=1200&auto=format" alt="Satış" />
+            <span class="absolute top-3 left-3 text-xs font-semibold bg-black/70 text-white px-2 py-1 rounded-lg">Biznes</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Satış hunisi</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-300">Lead-dən müştəriyə dönüşüm sirləri.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format" alt="" />
+                <span class="text-sm">Samir K.</span>
+              </div>
+              <span class="font-bold">99 AZN</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-[2rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-8 sm:p-10 shadow-soft">
+        <div class="grid sm:grid-cols-3 gap-8 text-center">
+          <div>
+            <p class="text-4xl font-extrabold"><span class="counter" data-target="35000">0</span>+</p>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Qeydiyyatlı müəllim</p>
+          </div>
+          <div>
+            <p class="text-4xl font-extrabold"><span class="counter" data-target="1200000">0</span>+</p>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Tələbə</p>
+          </div>
+          <div>
+            <p class="text-4xl font-extrabold"><span class="counter" data-target="48">0</span> M+</p>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-300">Ümumi qazanc (AZN)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Tələbələr və müəllimlər nə deyir</h2>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-300">Real nəticələr, real hekayələr.</p>
+      </div>
+      <div class="mt-10 relative">
+        <div id="testimonialTrack" class="grid grid-flow-col auto-cols-[100%] sm:auto-cols-[50%] lg:auto-cols-[33.333%] gap-6 overflow-hidden">
+          <!-- slides injected by JS -->
+        </div>
+        <div class="mt-6 flex items-center justify-center gap-2" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="qiymətlər" class="py-20 bg-zinc-50 dark:bg-zinc-950/50 border-y border-zinc-200 dark:border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Sadə və şəffaf qiymətlər</h2>
+          <p class="mt-2 text-zinc-600 dark:text-zinc-300">İstənilən vaxt dəyişin və ya ləğv edin.</p>
+        </div>
+        <div class="flex items-center gap-3 p-1 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 w-fit">
+          <button id="monthlyBtn" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 text-sm font-semibold">Aylıq</button>
+          <button id="annualBtn" class="px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-zinc-50 dark:hover:bg-white/5">İllik <span class="ml-1 text-emerald-600 font-semibold">-20%</span></button>
+        </div>
+      </div>
+
+      <div class="mt-10 grid lg:grid-cols-3 gap-6">
+        <!-- Free -->
+        <div class="rounded-[2rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft flex flex-col">
+          <h3 class="text-xl font-bold">Pulsuz</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1">Başlamaq üçün kifayət qədər.</p>
+          <p class="mt-6 text-4xl font-extrabold">0 AZN<span class="text-base font-medium text-zinc-500">/ay</span></p>
+          <ul class="mt-6 space-y-3 text-sm flex-1">
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>3 məhdud kurs</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Əsas analitika</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>İcma dəstəyi</li>
+          </ul>
+          <a href="#başla" class="mt-6 inline-flex justify-center rounded-xl border border-zinc-300 dark:border-white/15 px-4 py-2 font-semibold hover:bg-zinc-50 dark:hover:bg-white/5">Başlayın</a>
+        </div>
+        <!-- Pro -->
+        <div class="relative rounded-[2rem] border border-violet-300 dark:border-violet-800 bg-gradient-to-b from-violet-50 to-white dark:from-violet-950/30 dark:to-zinc-900 p-6 shadow-glow">
+          <span class="absolute -top-3 right-6 text-xs font-bold px-2 py-1 rounded-full bg-violet-600 text-white">Ən çox seçilən</span>
+          <h3 class="text-xl font-bold">Pro</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1">Böyüyən yaradıcılar üçün.</p>
+          <p class="mt-6 text-4xl font-extrabold"><span data-price-month="49" data-price-annual="39">49 AZN</span><span class="text-base font-medium text-zinc-500">/ay</span></p>
+          <ul class="mt-6 space-y-3 text-sm">
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Sonsuz kurs</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Kupon və abunə</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>İrəli analitika</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Xüsusi domen</li>
+          </ul>
+          <a href="#başla" class="mt-6 inline-flex justify-center rounded-xl bg-violet-600 text-white px-4 py-2 font-semibold hover:bg-violet-700">Pulsuz sınaq</a>
+          <p class="mt-2 text-xs text-zinc-500">İllik ödənişdə 20% qənaət</p>
+        </div>
+        <!-- Business -->
+        <div class="rounded-[2rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft flex flex-col">
+          <h3 class="text-xl font-bold">Biznes</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 mt-1">Komanda və şirkətlər üçün.</p>
+          <p class="mt-6 text-4xl font-extrabold"><span data-price-month="149" data-price-annual="119">149 AZN</span><span class="text-base font-medium text-zinc-500">/ay</span></p>
+          <ul class="mt-6 space-y-3 text-sm flex-1">
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Komanda idarəsi</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>SSO və rol idarəsi</li>
+            <li class="flex gap-2"><svg class="size-5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Prioritet dəstək</li>
+          </ul>
+          <a href="#əlaqə" class="mt-6 inline-flex justify-center rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 px-4 py-2 font-semibold hover:opacity-90">Əlaqə</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-[2.5rem] border border-zinc-200 dark:border-white/10 bg-gradient-to-br from-zinc-900 to-zinc-800 text-white p-10 sm:p-14 shadow-soft">
+        <div class="absolute inset-0 opacity-30 mix-blend-soft-light grid-overlay"></div>
+        <div class="relative grid lg:grid-cols-3 gap-8 items-center">
+          <div class="lg:col-span-2">
+            <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Kursunuzu sabah deyil, bu gün başladın</h3>
+            <p class="mt-3 text-zinc-300 max-w-xl">BilikNova ilə bir neçə dəqiqəyə ilk dərsinizi yaradın və dərhal satışa başlayın.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#başla" class="inline-flex items-center gap-2 rounded-xl bg-white text-zinc-900 px-5 py-3 font-semibold hover:bg-zinc-100">Pulsuz başlayın</a>
+              <a href="#demo" class="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 font-semibold hover:bg-white/10">Demo izləyin</a>
+            </div>
+          </div>
+          <div class="relative">
+            <img class="rounded-2xl shadow-soft w-full object-cover" src="https://images.unsplash.com/photo-1551818255-e6e109bf286d?q=80&w=1000&auto=format" alt="" />
+            <div class="absolute -bottom-4 -left-4 glass rounded-2xl px-4 py-3 border border-white/20">
+              <p class="text-xs opacity-80">Bu ayın nəticəsi</p>
+              <p class="font-semibold">+ 2,140 AZN gəlir</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-zinc-200 dark:border-white/10 py-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-10">
+      <div>
+        <a href="#" class="flex items-center gap-3">
+          <span class="h-9 w-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-500 grid place-items-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-white"><path d="M4 7.5C4 6.672 4.672 6 5.5 6h13c.828 0 1.5.672 1.5 1.5v9c0 .828-.672 1.5-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h5M7 13h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <span class="text-xl font-extrabold tracking-tight">BilikNova</span>
+        </a>
+        <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300 max-w-xs">Öyrənin, öyrədin, böyüyün. Azərbaycan dilində kurs platforması.</p>
+        <div class="mt-4 flex items-center gap-3">
+          <a aria-label="X" class="h-9 w-9 grid place-items-center rounded-full border border-zinc-300 dark:border-white/15 hover:bg-zinc-50 dark:hover:bg-white/5" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21l-6.51 7.44L22 22h-6.83l-5.33-6.96L3.8 22H1.04l7-8-6.8-12h7l4.86 6.34L18.244 2Z"/></svg></a>
+          <a aria-label="Instagram" class="h-9 w-9 grid place-items-center rounded-full border border-zinc-300 dark:border-white/15 hover:bg-zinc-50 dark:hover:bg-white/5" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h0"/></svg></a>
+          <a aria-label="LinkedIn" class="h-9 w-9 grid place-items-center rounded-full border border-zinc-300 dark:border-white/15 hover:bg-zinc-50 dark:hover:bg-white/5" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.7-2.2 4 0 4.7 2.6 4.7 6v8h-4v-7c0-1.7 0-3.8-2.3-3.8-2.3 0-2.6 1.8-2.6 3.7v7.1h-4V8z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="font-semibold">Məhsul</p>
+        <ul class="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+          <li><a class="hover:underline" href="#xüsusiyyətlər">Xüsusiyyətlər</a></li>
+          <li><a class="hover:underline" href="#qiymətlər">Qiymətlər</a></li>
+          <li><a class="hover:underline" href="#inteqrasiya">İnteqrasiyalar</a></li>
+          <li><a class="hover:underline" href="#təhlükəsizlik">Təhlükəsizlik</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold">Resurslar</p>
+        <ul class="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+          <li><a class="hover:underline" href="#bloq">Bloq</a></li>
+          <li><a class="hover:underline" href="#bələdçi">Bələdçi</a></li>
+          <li><a class="hover:underline" href="#webinar">Vebinarlar</a></li>
+          <li><a class="hover:underline" href="#icma">İcma</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold">Şirkət</p>
+        <ul class="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+          <li><a class="hover:underline" href="#haqqımızda">Haqqımızda</a></li>
+          <li><a class="hover:underline" href="#karyera">Karyera</a></li>
+          <li><a class="hover:underline" href="#əlaqə">Əlaqə</a></li>
+          <li><a class="hover:underline" href="#məxfilik">Məxfilik</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+      <p>© <span id="year"></span> BilikNova. Bütün hüquqlar qorunur.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:underline">Şərtlər</a>
+        <a href="#" class="hover:underline">Məxfilik</a>
+        <a href="#" class="hover:underline">Çerezlər</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Video Modal -->
+<div id="videoModal" class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition">
+  <div class="absolute inset-0 bg-black/70"></div>
+  <div class="relative max-w-4xl mx-auto mt-[8vh] px-4">
+    <div class="relative rounded-2xl overflow-hidden bg-black shadow-soft">
+      <button id="closeVideo" class="absolute top-3 right-3 z-10 rounded-full bg-white/10 hover:bg-white/20 text-white p-2">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="aspect-video">
+        <iframe id="videoFrame" class="w-full h-full" src="" title="Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 shadow-soft translate-y-8 opacity-0 pointer-events-none transition">
+  Uğurla qeydiyyatdan keçdiniz! E-poçtunuza təsdiq göndərildi.
+</div>
+
+<script>
+/* Utilities */
+const $ = (sel, ctx=document) => ctx.querySelector(sel);
+const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+/* Mobile menu */
+const mobileBtn = $('#mobileMenuBtn');
+const mobileMenu = $('#mobileMenu');
+mobileBtn?.addEventListener('click', ()=>{
+  const open = mobileMenu.classList.toggle('hidden') === false;
+  mobileBtn.setAttribute('aria-expanded', String(open));
+});
+
+/* Year */
+$('#year').textContent = new Date().getFullYear();
+
+/* Course filter */
+const filters = $$('.filter-btn');
+const courses = $$('.course');
+filters.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    filters.forEach(b=>b.classList.remove('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900'));
+    btn.classList.add('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900');
+    const f = btn.dataset.filter;
+    courses.forEach(c=>{
+      if(f === '*' || c.dataset.cat === f){ c.classList.remove('hidden'); c.style.opacity=0; requestAnimationFrame(()=>{ c.style.transition='all .4s'; c.style.opacity=1; }); }
+      else { c.style.transition='all .3s'; c.style.opacity=0; setTimeout(()=>c.classList.add('hidden'), 300); }
+    });
+  });
+});
+
+/* Counters */
+const counters = $$('.counter');
+const animateCount = (el)=>{
+  const target = +el.dataset.target;
+  let cur = 0;
+  const inc = Math.max(1, Math.floor(target/80));
+  const step = ()=>{
+    cur += inc;
+    if(cur >= target){ el.textContent = target.toLocaleString('az-AZ'); return; }
+    el.textContent = cur.toLocaleString('az-AZ');
+    requestAnimationFrame(step);
+  };
+  step();
+};
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCount(e.target);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.4});
+counters.forEach(c=>io.observe(c));
+
+/* Testimonials */
+const testimonials = [
+  {name:'Aynur H.', role:'Dizayner', text:'BilikNova ilə ilk ayımda 1,200 AZN qazandım. Qurucu çox rahatdır!', img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format'},
+  {name:'Kamran M.', role:'Developer', text:'Ödənişlər, kupon, analitika — hamısı bir yerdə. Vaxtıma qənaət edir.', img:'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format'},
+  {name:'Leyla Q.', role:'Biznes mentor', text:'Canlı dərslər və icma sayəsində tələbə məmnuniyyəti 2x artdı.', img:'https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?q=80&w=200&auto=format'},
+  {name:'Elvin S.', role:'Musiqi müəllimi', text:'Mobil tətbiq tələbələr üçün əla təcrübə verir.', img:'https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200&auto=format'},
+  {name:'Nigar T.', role:'Marketoloq', text:'SEO və sürət əla. Satış səhifələrini dəqiqələrlə hazırlayıram.', img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format'}
+];
+const track = $('#testimonialTrack');
+const dotsWrap = $('#dots');
+testimonials.forEach((t,i)=>{
+  const el = document.createElement('article');
+  el.className = 'rounded-[1.6rem] border border-zinc-200 dark:border-white/10 bg-white dark:bg-zinc-900 p-6 shadow-soft';
+  el.innerHTML = `
+    <div class="flex items-center gap-3">
+      <img class="h-12 w-12 rounded-full object-cover" src="${t.img}" alt="" />
+      <div>
+        <p class="font-semibold">${t.name}</p>
+        <p class="text-sm text-zinc-500">${t.role}</p>
+      </div>
+    </div>
+    <p class="mt-4 text-[15px] leading-relaxed">“${t.text}”</p>
+    <div class="mt-4 flex gap-1 text-amber-500">${'★'.repeat(5).split('').map(()=>`<svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292z"/></svg>`).join('')}</div>
+  `;
+  track.appendChild(el);
+  const dot = document.createElement('button');
+  dot.className = 'h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-white/20';
+  dot.addEventListener('click',()=>goTo(i));
+  dotsWrap.appendChild(dot);
+});
+let current = 0;
+function updateDots(){
+  [...dotsWrap.children].forEach((d,i)=>d.className = 'h-2.5 w-2.5 rounded-full ' + (i===current?'bg-zinc-900 dark:bg-white':'bg-zinc-300 dark:bg-white/20'));
+}
+function goTo(i){
+  current = i;
+  const width = track.children[0].getBoundingClientRect().width + 24; // gap
+  track.scrollTo({left: i*width, behavior:'smooth'});
+  updateDots();
+}
+updateDots();
+
+/* Auto slide */
+let slideTimer = setInterval(()=>{ goTo((current+1)%testimonials.length); }, 5000);
+
+/* Pricing toggle */
+const monthlyBtn = $('#monthlyBtn');
+const annualBtn = $('#annualBtn');
+function setPricing(mode){
+  $$('[data-price-month]').forEach(el=>{
+    const m = el.dataset.priceMonth;
+    const a = el.dataset.priceAnnual;
+    el.textContent = (mode==='annual'?a:m) + ' AZN';
+  });
+  if(mode==='annual'){
+    annualBtn.classList.add('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900');
+    monthlyBtn.classList.remove('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900');
+  }else{
+    monthlyBtn.classList.add('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900');
+    annualBtn.classList.remove('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900');
+  }
+}
+monthlyBtn.addEventListener('click',()=>setPricing('monthly'));
+annualBtn.addEventListener('click',()=>setPricing('annual'));
+setPricing('monthly');
+
+/* Video modal */
+const modal = $('#videoModal');
+const openBtn = $('#openVideo');
+const closeBtn = $('#closeVideo');
+const frame = $('#videoFrame');
+function openModal(){
+  modal.classList.remove('pointer-events-none','opacity-0');
+  modal.classList.add('opacity-100');
+  frame.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&rel=0';
+}
+function closeModal(){
+  modal.classList.add('opacity-0','pointer-events-none');
+  frame.src = '';
+}
+openBtn?.addEventListener('click', openModal);
+closeBtn?.addEventListener('click', closeModal);
+modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !modal.classList.contains('pointer-events-none')) closeModal(); });
+
+/* Hero form */
+const heroForm = $('#heroForm');
+const email = $('#email');
+const emailError = $('#emailError');
+const toast = $('#toast');
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.remove('opacity-0','translate-y-8','pointer-events-none');
+  setTimeout(()=>{ toast.classList.add('opacity-0','translate-y-8','pointer-events-none'); }, 3200);
+}
+heroForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const val = email.value.trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  if(!ok){ emailError.classList.remove('hidden'); email.focus(); return; }
+  emailError.classList.add('hidden');
+  showToast('Uğurla qeydiyyatdan keçdiniz! E-poçtunuza təsdiq göndərildi.');
+  email.value = '';
+});
+
+/* Smooth anchor offset for sticky header */
+$$('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    const el = document.getElementById(id);
+    if(el){
+      e.preventDefault();
+      const y = el.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({top:y, behavior:'smooth'});
+      // close mobile menu
+      if(!mobileMenu.classList.contains('hidden')){ mobileMenu.classList.add('hidden'); mobileBtn.setAttribute('aria-expanded','false'); }
+    }
+  });
+});
+
+/* Small parallax float for promo card */
+const floatCard = document.querySelector('.animate-float');
+let floatT = 0;
+function floatLoop(){
+  floatT += 0.015;
+  if(floatCard){
+    const dy = Math.sin(floatT)*6;
+    floatCard.style.transform = `translateY(${dy}px)`;
+  }
+  requestAnimationFrame(floatLoop);
+}
+floatLoop();
+
+/* Filter buttons accessibility */
+filters.forEach(b=>{
+  b.addEventListener('keyup', (e)=>{ if(e.key==='Enter' || e.key===' ') b.click(); });
+});
+
+/* Reduce motion respect */
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.animate-marquee, .animate-float').forEach(el=>el.style.animation='none');
+}
+
+/* Lazy load offscreen images (simple) */
+const lazyImgs = $$('img');
+const ioImg = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ const img=en.target; if(img.dataset.src){ img.src = img.dataset.src; } ioImg.unobserve(img); } });
+},{rootMargin:'200px'});
+lazyImgs.forEach(i=>ioImg.observe(i));
+
+/* Initial focus ring suppression on mouse */
+let usingMouse = false;
+document.addEventListener('mousedown', ()=>usingMouse=true);
+document.addEventListener('keydown', ()=>usingMouse=false);
+document.addEventListener('focusin', (e)=>{ if(usingMouse) e.target.style.outline='none'; });
+document.addEventListener('focusout', (e)=>{ e.target.style.outline=''; });
+
+/* Testimonials track drag */
+let isDown=false, startX=0, scrollLeft=0;
+track.addEventListener('mousedown', (e)=>{ isDown=true; track.classList.add('cursor-grabbing'); startX=e.pageX - track.offsetLeft; scrollLeft=track.scrollLeft; });
+track.addEventListener('mouseleave', ()=>{ isDown=false; track.classList.remove('cursor-grabbing'); });
+track.addEventListener('mouseup', ()=>{ isDown=false; track.classList.remove('cursor-grabbing'); });
+track.addEventListener('mousemove', (e)=>{ if(!isDown) return; e.preventDefault(); const x = e.pageX - track.offsetLeft; const walk = (x - startX); track.scrollLeft = scrollLeft - walk; });
+
+/* Update dots on scroll */
+track.addEventListener('scroll', ()=>{
+  const width = track.children[0].getBoundingClientRect().width + 24;
+  const i = Math.round(track.scrollLeft / width);
+  if(i !== current && i >=0 && i < testimonials.length){ current = i; updateDots(); }
+});
+
+/* Pricing: persist choice */
+const pref = localStorage.getItem('bn_pricing');
+if(pref) setPricing(pref);
+monthlyBtn.addEventListener('click',()=>localStorage.setItem('bn_pricing','monthly'));
+annualBtn.addEventListener('click',()=>localStorage.setItem('bn_pricing','annual'));
+
+/* Trap focus in modal when open */
+document.addEventListener('keydown', (e)=>{
+  if(modal.classList.contains('pointer-events-none')) return;
+  if(e.key==='Tab'){
+    const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const first = focusable[0], last = focusable[focusable.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* Course cards hover tilt subtle */
+$$('.course').forEach(card=>{
+  card.addEventListener('mousemove', (e)=>{
+    const r = card.getBoundingClientRect();
+    const mx = (e.clientX - r.left)/r.width - .5;
+    const my = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(800px) rotateY(${mx*6}deg) rotateX(${-my*6}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+});
+
+/* Demo buttons scroll to video */
+$$('a[href="#demo"]').forEach(a=>a.addEventListener('click',(e)=>{ e.preventDefault(); openModal(); }));
+
+/* Start button scroll */
+$$('a[href="#başla"]').forEach(a=>a.addEventListener('click',(e)=>{ e.preventDefault(); email.focus(); window.scrollTo({top:0, behavior:'smooth'}); }));
+
+/* Animate hero counters only when visible already handled via IO */
+
+/* Small shimmer effect on CTA button hover via pseudo */
+const ctaBtn = document.querySelector('a[href="#başla"].bg-zinc-900');
+if(ctaBtn){ ctaBtn.addEventListener('mouseenter', ()=>{ ctaBtn.classList.add('relative','overflow-hidden'); const s=document.createElement('span'); s.className='shimmer absolute inset-0'; ctaBtn.appendChild(s); setTimeout(()=>s.remove(), 800); }); }
+
+/* Ensure filter active styles on load */
+filters[0].classList.add('bg-zinc-900','text-white','dark:bg-white','dark:text-zinc-900');
+
+/* Testimonials initial position */
+goTo(0);
+
+/* Accessibility: pause auto slide on hover/focus */
+const tWrap = document.querySelector('#testimonialTrack').parentElement;
+['mouseenter','focusin'].forEach(ev=>tWrap.addEventListener(ev,()=>clearInterval(slideTimer)));
+['mouseleave','focusout'].forEach(ev=>tWrap.addEventListener(ev,()=>{ clearInterval(slideTimer); slideTimer = setInterval(()=>{ goTo((current+1)%testimonials.length); }, 5000); }));
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown',(e)=>{
+  if(e.key.toLowerCase()==='k' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); email.focus(); }
+});
+
+/* Fake real-time sale toast */
+setInterval(()=>{
+  if(Math.random()<0.35){
+    showToast('Yeni satış: Orxan R. • 59 AZN');
+  }
+}, 12000);
+
+/* Form input mask simple validation UI */
+email.addEventListener('input',()=>{
+  emailError.classList.add('hidden');
+  email.classList.toggle('ring-4', false);
+});
+
+/* Prefers color scheme switch demo */
+const mq = window.matchMedia('(prefers-color-scheme: dark)');
+mq.addEventListener('change',()=>{/* Tailwind handles automatically */});
+
+/* Performance hint: reduce layout thrash on resize */
+let rT;
+window.addEventListener('resize', ()=>{
+  clearTimeout(rT);
+  rT = setTimeout(()=>{ /* could recompute sizes */ }, 150);
+});
+</script>
+</body>
+</html>
